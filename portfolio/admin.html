@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Visits</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="simple admin">
+  <header class="simple-nav">
+    <div class="inner">
+      <a class="brand" href="portfolio.html">thiago<span>.</span>von <span class="muted" style="font-weight:400">/ admin</span></a>
+      <button id="logout" class="btn hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN -->
+    <section id="login">
+      <p class="eyebrow">// private</p>
+      <h2>Visits dashboard</h2>
+      <form id="login-form" class="row">
+        <input id="token" type="password" placeholder="Admin password" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Enter</button>
+      </form>
+      <p id="login-error" class="error"></p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dash" class="hidden">
+      <section style="padding-top:32px">
+        <div class="stats" id="stats" style="margin-top:0"></div>
+      </section>
+
+      <section>
+        <p class="eyebrow">// tracked links</p>
+        <h2>Link for an application</h2>
+        <p class="muted" style="margin-top:-12px">Type the company or job. Send this link instead of the plain one, and its visits show up under that tag.</p>
+        <div class="row">
+          <input id="ref-input" type="text" placeholder="e.g. ifood-genai">
+          <input id="ref-link" type="text" readonly style="flex:1;min-width:280px">
+          <button id="copy" class="btn" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">// by tag</p>
+        <h2>Visits per link</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tag (ref)</th><th>Visits</th><th>Last visit</th><th>Places</th><th>Networks</th></tr></thead>
+            <tbody id="by-ref"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">// all</p>
+        <div class="row" style="justify-content:space-between;margin-bottom:16px">
+          <h2 style="margin:0">Every visit</h2>
+          <div class="row">
+            <label class="muted"><input type="checkbox" id="show-bots"> show bots</label>
+            <label class="muted"><input type="checkbox" id="notrack"> don't count this browser</label>
+            <button id="refresh" class="btn" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>When</th><th>Tag</th><th>Place</th><th>Network</th><th>Came from</th><th>Device</th><th>Page</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    let token = '';
+    let visits = [];
+
+    const store = {
+      get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+      del(k) { try { sessionStorage.removeItem(k); } catch (e) {} },
+    };
+
+    // build table cells with textContent so stored values can never inject HTML
+    function cell(text, cls) {
+      const td = document.createElement('td');
+      td.textContent = text == null || text === '' ? '—' : text;
+      if (cls) td.className = cls;
+      return td;
+    }
+    function row(cells) {
+      const tr = document.createElement('tr');
+      cells.forEach(c => tr.appendChild(c));
+      return tr;
+    }
+    const fmt = iso => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    const place = v => [v.city, v.region, v.country].filter(Boolean).join(', ');
+    const uniq = arr => [...new Set(arr.filter(Boolean))];
+
+    async function load() {
+      const res = await fetch('/api/visits?limit=5000', { headers: { Authorization: 'Bearer ' + token } });
+      if (res.status === 401) throw new Error('Wrong password.');
+      if (!res.ok) throw new Error('Server error (' + res.status + '). Check the D1 binding and ADMIN_TOKEN.');
+      visits = (await res.json()).visits || [];
+      render();
+    }
+
+    function render() {
+      const showBots = $('show-bots').checked;
+      const list = visits.filter(v => showBots || !v.is_bot);
+      const weekAgo = Date.now() - 7 * 864e5;
+
+      // summary cards
+      const stats = [
+        [list.length, 'visits in total'],
+        [list.filter(v => Date.parse(v.ts) > weekAgo).length, 'in the last 7 days'],
+        [list.filter(v => v.ref).length, 'from tagged links'],
+        [uniq(list.map(v => v.country)).length, 'countries'],
+      ];
+      $('stats').replaceChildren(...stats.map(([n, label]) => {
+        const d = document.createElement('div');
+        d.className = 'stat';
+        const b = document.createElement('b'); b.textContent = n;
+        const s = document.createElement('span'); s.textContent = label;
+        d.append(b, s);
+        return d;
+      }));
+
+      // per tag
+      const groups = {};
+      for (const v of list) (groups[v.ref || '(no tag)'] ||= []).push(v);
+      const tagRows = Object.entries(groups)
+        .sort((a, b) => b[1][0].ts.localeCompare(a[1][0].ts))
+        .map(([ref, vs]) => row([
+          cell(ref, 'ref'),
+          cell(vs.length),
+          cell(fmt(vs[0].ts)),
+          cell(uniq(vs.map(place)).slice(0, 4).join(' · ')),
+          cell(uniq(vs.map(v => v.org)).slice(0, 3).join(' · ')),
+        ]));
+      $('by-ref').replaceChildren(...tagRows);
+
+      // every visit
+      $('rows').replaceChildren(...list.map(v => row([
+        cell(fmt(v.ts)),
+        cell(v.ref, 'ref'),
+        cell(place(v)),
+        cell(v.org),
+        cell(v.referrer),
+        cell([v.device, v.os, v.browser].filter(Boolean).join(' · ')),
+        cell(v.page),
+      ])));
+    }
+
+    async function login(t) {
+      token = t;
+      try {
+        await load();
+        store.set('pf_admin', token);
+        $('login').classList.add('hidden');
+        $('dash').classList.remove('hidden');
+        $('logout').classList.remove('hidden');
+      } catch (e) {
+        store.del('pf_admin');
+        $('login-error').textContent = e.message;
+      }
+    }
+
+    $('login-form').addEventListener('submit', e => { e.preventDefault(); $('login-error').textContent = ''; login($('token').value); });
+    $('logout').addEventListener('click', () => { store.del('pf_admin'); location.reload(); });
+    $('refresh').addEventListener('click', () => load().catch(e => alert(e.message)));
+    $('show-bots').addEventListener('change', render);
+
+    // stop counting the owner's own visits on this browser
+    try { $('notrack').checked = localStorage.getItem('pf_notrack') === '1'; } catch (e) {}
+    $('notrack').addEventListener('change', e => {
+      try { e.target.checked ? localStorage.setItem('pf_notrack', '1') : localStorage.removeItem('pf_notrack'); } catch (err) {}
+    });
+
+    // tracked link builder
+    function updateLink() {
+      const slug = $('ref-input').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+      $('ref-link').value = location.origin + '/' + (slug ? '?ref=' + slug : '');
+    }
+    $('ref-input').addEventListener('input', updateLink);
+    $('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('ref-link').value); $('copy').textContent = 'Copied!'; }
+      catch (e) { $('ref-link').select(); }
+      setTimeout(() => { $('copy').textContent = 'Copy'; }, 1500);
+    });
+    updateLink();
+
+    const saved = store.get('pf_admin');
+    if (saved) login(saved);
+  })();
+  </script>
+</body>
+</html>

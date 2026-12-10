@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiago Von · Software Engineer</title>
+  <meta name="description" content="Software engineer with enterprise experience (Java, JavaScript, PegaSystems, Azure) and hands-on work in generative AI. CS at PUC-Rio, exchange at NTNU, Norway.">
+  <meta property="og:title" content="Thiago Von · Software Engineer">
+  <meta property="og:description" content="Enterprise software, cloud migration and generative AI. CS at PUC-Rio · Exchange at NTNU, Norway.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page">
+  <canvas id="net" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Home">TV</a>
+    <div style="display:flex;align-items:center">
+      <ol>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+      <a class="btn-outline small" href="assets/CV_Thiago_Von_Randow_Fernandes.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="menu-btn" id="menu-open" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M8 12h12M12 17h8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <button class="menu-btn close" id="menu-close" aria-label="Close menu" style="display:block">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a class="link" href="#projects">Projects</a>
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#experience">Experience</a>
+    <a class="link" href="#education">Education</a>
+    <a class="link" href="#contact">Contact</a>
+    <a class="btn-outline" href="assets/CV_Thiago_Von_Randow_Fernandes.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <!-- SIDE RAIL -->
+  <div class="rail left">
+    <a href="https://github.com/thiagovon" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/thiagovon/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="mailto:thiagovon37@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+    </a>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <p class="hi fade-in d1">Hello, I'm</p>
+        <h1 class="fade-in d2">Thiago Von.</h1>
+        <h2 class="fade-in d2">I build software with AI and cloud.</h2>
+        <p class="lead fade-in d3">
+          Software engineer from Rio de Janeiro with 1.5 years building enterprise applications at
+          <span class="inline-link">Bradesco Seguros</span>. I'm finishing Computer Science at PUC-Rio and spent 2026 on an
+          exchange in Software Engineering &amp; AI at <span class="inline-link">NTNU</span>, Norway.
+        </p>
+        <div class="actions fade-in d4">
+          <a class="btn-outline" href="#projects">See my projects</a>
+        </div>
+      </section>
+
+      <!-- 01 PROJECTS -->
+      <section class="block" id="projects">
+        <h2 class="heading reveal">Things I've built</h2>
+
+        <article class="featured reveal">
+          <div class="art"><canvas id="featured-art" aria-hidden="true"></canvas></div>
+          <div class="info">
+            <span class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> 3rd place · Rio AI Hackathon</span>
+            <p class="overline">Featured project · Nov 2025</p>
+            <h3>AI study-material generator</h3>
+            <div class="desc">
+              A team-built AI application that generates personalized study material for public-exam candidates. I owned the <strong style="color:var(--text)">prompt engineering</strong> and the work on
+              <strong style="color:var(--text)">reducing LLM hallucinations</strong>.
+            </div>
+            <ul class="tech"><li>Generative AI</li><li>LLMs</li><li>Prompt engineering</li><li>Hallucination mitigation</li></ul>
+          </div>
+        </article>
+
+        <article class="featured flip reveal">
+          <div class="art"><canvas id="ml-art" aria-hidden="true"></canvas></div>
+          <div class="info">
+            <span class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Highlighted by the professor</span>
+            <p class="overline">Featured project · NTNU, Fall 2026</p>
+            <h3>Machine Learning project</h3>
+            <div class="desc">
+              Graded course project for <strong style="color:var(--text)">Modern Machine Learning in Practice</strong>
+              (TDT4173), developed on my own as the sole team member. The professor singled it out for how
+              thoroughly it was developed.
+            </div>
+            <ul class="tech"><li>Python</li><li>Machine learning</li><li>TDT4173</li></ul>
+            <!-- TODO: add the GitHub link to the repo -->
+          </div>
+        </article>
+      </section>
+
+      <!-- 02 ABOUT -->
+      <section class="block" id="about">
+        <h2 class="heading reveal">About me</h2>
+        <div class="about reveal">
+          <div>
+            <p>I'm a Computer Science student at <span class="inline-link">PUC-Rio</span> (graduating Jun 2027) who started out in a different kind of engineering: roads and railways. Before writing code professionally I worked on infrastructure projects and site inspections, which taught me to solve real problems alongside engineers.</p>
+            <p>At <span class="inline-link">Bradesco Seguros</span> I spent 1.5 years in a Scrum team building enterprise applications for life, pension, auto and property insurance, and took part in migrating the company's Pega platform to Azure.</p>
+            <p>Today I'm focused on <span class="inline-link">generative AI and machine learning</span>, from prompt engineering and hallucination mitigation to ML coursework at NTNU. Technologies I've been working with:</p>
+            <ul class="skills-list">
+              <li>Python</li><li>Java</li>
+              <li>JavaScript</li><li>C</li>
+              <li>LLMs / Generative AI</li><li>Machine learning</li>
+              <li>Microsoft Azure</li><li>PegaSystems</li>
+              <li>Git</li><li>Agile / Scrum</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>1.5 years</b><span>professional software development</span></div>
+            <div class="fact"><b>3rd place</b><span>Rio AI Hackathon 2025</span></div>
+            <div class="fact"><b>English C1</b><span>Cambridge C1 Advanced</span></div>
+            <div class="fact"><b>4 languages</b><span>Portuguese · English · Spanish · Norwegian</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 EXPERIENCE -->
+      <section class="block" id="experience">
+        <h2 class="heading reveal">Where I've worked</h2>
+        <div class="job reveal">
+          <h3>IT Intern <span class="at">@ Bradesco Seguros</span></h3>
+          <p class="range">Jun 2024 – Dec 2025 · Rio de Janeiro</p>
+          <ul class="bullets">
+            <li>Developed and maintained enterprise applications for the insurer's business lines (life, pension, auto, property) in a shared codebase with Java, JavaScript and PegaSystems.</li>
+            <li>Took part in the migration of the company's Pega platform to the cloud on Microsoft Azure.</li>
+            <li>Worked in a Scrum team (dailies, sprint planning, reviews, retrospectives), shipping features incrementally alongside senior developers.</li>
+          </ul>
+          <ul class="tech-row"><li>Java</li><li>JavaScript</li><li>PegaSystems</li><li>Microsoft Azure</li><li>Scrum</li></ul>
+        </div>
+
+        <div class="before reveal">
+          <p class="before-title">Before software · civil &amp; infrastructure engineering</p>
+          <ul>
+            <li><span>Roads Technician, Enefer Consultoria e Projetos</span><span class="range">2023 – 2024</span></li>
+            <li><span>Roads Technician, Rio de Janeiro City Hall</span><span class="range">2023</span></li>
+            <li><span>Technical Intern, UFRJ Technology Center</span><span class="range">2022</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 04 EDUCATION -->
+      <section class="block" id="education">
+        <h2 class="heading reveal">Education</h2>
+        <div class="edu">
+          <div class="edu-item reveal">
+            <h3>NTNU · Norwegian University of Science and Technology</h3><span class="range">Jan – Dec 2026</span>
+            <p>Exchange in Software Engineering &amp; AI · Trondheim, Norway</p>
+            <ul><li>Modern Machine Learning in Practice</li><li>Artificial Intelligence Methods</li><li>Software Security and Data Privacy</li><li>Advanced Software Engineering</li><li>Information Systems</li></ul>
+          </div>
+          <div class="edu-item reveal">
+            <h3>PUC-Rio · Pontifical Catholic University of Rio de Janeiro</h3><span class="range">Expected Jun 2027</span>
+            <p>B.Sc. in Computer Science</p>
+          </div>
+          <div class="edu-item reveal">
+            <h3>CEFET-RJ</h3><span class="range">2019 – 2022</span>
+            <p>Technical High School Degree in Roads Engineering</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 CONTACT -->
+      <section class="contact reveal" id="contact">
+        <p class="overline">05. What's next?</p>
+        <h2>Get In Touch</h2>
+        <p>I'm looking for software engineering and AI opportunities. If you have a role, a project or just a question, my inbox is open.</p>
+        <a class="btn-outline" href="mailto:thiagovon37@gmail.com">Send me an email</a>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site">
+    © 2026 Thiago Von · Layout inspired by <a href="https://brittanychiang.com" target="_blank" rel="noopener">Brittany Chiang</a><br>
+    Anonymous visit stats, no cookies · <a href="privacy.html">Privacy</a>
+  </footer>
+
+  <script>window.NET_OPTS = { density: 0.5, alpha: 0.9 };</script>
+  <script src="assets/neural.js"></script>
+  <script src="assets/track.js"></script>
+  <script>
+  (function () {
+    // reveal sections as they scroll into view
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // nav: shrink after scrolling, hide on scroll down, show on scroll up
+    const nav = document.getElementById('nav');
+    let lastY = 0;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      nav.classList.toggle('scrolled', y > 20);
+      nav.classList.toggle('hide', y > lastY && y > 200);
+      lastY = y;
+    }, { passive: true });
+
+    // mobile menu
+    const drawer = document.getElementById('drawer');
+    document.getElementById('menu-open').onclick = () => drawer.classList.add('open');
+    document.getElementById('menu-close').onclick = () => drawer.classList.remove('open');
+    drawer.querySelectorAll('a.link').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+    // featured project art: a small layered network with signals flowing left to right
+    const c = document.getElementById('featured-art');
+    const ctx = c.getContext('2d');
+    const layers = [4, 6, 6, 3];
+    let W, H, nodes = [], edges = [], sigs = [];
+    function setup() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nodes = layers.map((n, li) => Array.from({ length: n }, (_, k) => ({
+        x: W * (0.15 + 0.7 * li / (layers.length - 1)),
+        y: H * ((k + 1) / (n + 1)),
+      })));
+      edges = [];
+      for (let li = 0; li < layers.length - 1; li++)
+        for (const a of nodes[li]) for (const b of nodes[li + 1]) edges.push([a, b, li]);
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      for (const [a, b] of edges) {
+        ctx.strokeStyle = 'rgba(94,234,212,.14)';
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      if (Math.random() < 0.12) {
+        const first = edges.filter(e => e[2] === 0);
+        const e = first[(Math.random() * first.length) | 0];
+        sigs.push({ e, t: 0 });
+      }
+      const next = [];
+      for (const s of sigs) {
+        s.t += 0.025;
+        const [a, b, li] = s.e;
+        if (s.t >= 1) {
+          if (li < layers.length - 2) {
+            const outs = edges.filter(e => e[0] === b);
+            next.push({ e: outs[(Math.random() * outs.length) | 0], t: 0 });
+          }
+          continue;
+        }
+        const x = a.x + (b.x - a.x) * s.t, y = a.y + (b.y - a.y) * s.t;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 6);
+        g.addColorStop(0, 'rgba(167,243,208,.95)'); g.addColorStop(1, 'rgba(94,234,212,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+        next.push(s);
+      }
+      sigs = next;
+      for (const layer of nodes) for (const n of layer) {
+        ctx.fillStyle = '#0a1424'; ctx.strokeStyle = 'rgba(94,234,212,.7)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, 6, 0, 7); ctx.fill(); ctx.stroke();
+      }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+    }
+    addEventListener('resize', setup);
+    setup(); frame();
+
+    // ML project art: two classes of points, a decision boundary that learns, and a falling loss curve
+    (function () {
+      const c2 = document.getElementById('ml-art');
+      const g = c2.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W2, H2, pts = [], t0 = performance.now();
+      const PERIOD = 7000;
+      // true boundary: y = 0.5 + 0.18*sin(2.6x)  (in unit coords)
+      const truth = x => 0.5 + 0.18 * Math.sin(2.6 * x + 0.4);
+      function seed() {
+        pts = Array.from({ length: 70 }, () => {
+          const x = Math.random(), y = Math.random();
+          return { x, y, cls: y > truth(x) ? 1 : 0 };
+        }).filter(p => Math.abs(p.y - truth(p.x)) > 0.05);
+      }
+      function size() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W2 = c2.clientWidth; H2 = c2.clientHeight;
+        c2.width = W2 * dpr; c2.height = H2 * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function draw(now) {
+        const p = reduce ? 1 : Math.min(1, ((now - t0) % PERIOD) / (PERIOD * 0.75));
+        const ease = 1 - Math.pow(1 - p, 3);
+        g.clearRect(0, 0, W2, H2);
+        const pad = 24, w = W2 * 0.62, h = H2 - pad * 2, ox = pad, oy = pad;
+        // points
+        for (const q of pts) {
+          g.fillStyle = q.cls ? 'rgba(94,234,212,.85)' : 'rgba(129,140,248,.85)';
+          g.beginPath(); g.arc(ox + q.x * w, oy + q.y * h, 3, 0, 7); g.fill();
+        }
+        // boundary: from a straight guess to the true curve
+        g.strokeStyle = 'rgba(219,229,247,.9)'; g.lineWidth = 2; g.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const x = i / 60, y = 0.5 + (truth(x) - 0.5) * ease + (0.15 - 0.3 * x) * (1 - ease);
+          const X = ox + x * w, Y = oy + y * h;
+          i ? g.lineTo(X, Y) : g.moveTo(X, Y);
+        }
+        g.stroke();
+        // loss curve panel
+        const lx = ox + w + 28, lw = W2 - lx - pad, ly = oy + 20, lh = h - 40;
+        g.strokeStyle = 'rgba(108,124,153,.6)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx, ly + lh); g.lineTo(lx + lw, ly + lh); g.stroke();
+        g.strokeStyle = '#5eead4'; g.lineWidth = 2; g.beginPath();
+        const n = Math.max(2, Math.floor(60 * p));
+        for (let i = 0; i <= n; i++) {
+          const x = i / 60, loss = 0.1 + 0.85 * Math.exp(-4.5 * x) + 0.02 * Math.sin(i * 1.7);
+          const X = lx + x * lw, Y = ly + (1 - loss) * lh;
+          i ? g.lineTo(X, Y) : g.moveTo(X, Y);
+        }
+        g.stroke();
+        g.fillStyle = 'rgba(154,169,196,.8)'; g.font = '11px ui-monospace, Menlo, monospace';
+        g.fillText('loss', lx, ly - 8);
+        g.fillText('epoch ' + Math.floor(p * 100), lx + lw - 62, ly + lh + 16);
+        if (!reduce) requestAnimationFrame(draw);
+      }
+      addEventListener('resize', size);
+      seed(); size(); requestAnimationFrame(draw);
+    })();
+  })();
+  </script>
+</body>
+</html>

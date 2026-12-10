@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiago Von Randow Fernandes · Software Engineer</title>
+  <meta name="description" content="Software engineer working on AI and cloud. Computer Science at PUC-Rio, exchange in Software Engineering & AI at NTNU, Norway.">
+  <meta property="og:title" content="Thiago Von Randow Fernandes · Software Engineer">
+  <meta property="og:description" content="Software engineer working on AI and cloud. CS at PUC-Rio · Exchange at NTNU, Norway.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+
+  <main class="intro" id="intro">
+    <div>
+      <h1 class="fade-in d1">Thiago Von</h1>
+      <p class="role fade-in d2"><strong>Software Engineer</strong></p>
+      <a id="enter" class="sr-only" href="portfolio.html">Go to portfolio</a>
+    </div>
+  </main>
+
+  <script src="assets/neural.js"></script>
+  <script src="assets/track.js"></script>
+  <script>
+    (function () {
+      const DELAY = 3500; // ms on this screen before moving to the projects
+      const target = 'portfolio.html' + location.search; // keep ?ref=...
+      document.getElementById('enter').href = target;
+
+      const go = () => { location.href = target; };
+      setTimeout(go, DELAY);
+
+      // click, tap or Enter/Space skips the wait
+      document.getElementById('intro').addEventListener('click', go);
+      document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(); });
+    })();
+  </script>
+</body>
+</html>
