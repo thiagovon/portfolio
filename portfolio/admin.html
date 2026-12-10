@@ -61,7 +61,7 @@
         <div class="row" style="justify-content:space-between;margin-bottom:16px">
           <h2 style="margin:0">Every visit</h2>
           <div class="row">
-            <label class="muted"><input type="checkbox" id="show-bots"> show bots</label>
+            <label class="muted"><input type="checkbox" id="show-bots"> show bots &amp; data centers</label>
             <label class="muted"><input type="checkbox" id="notrack"> don't count this browser</label>
             <button id="refresh" class="btn" type="button">Refresh</button>
           </div>
@@ -100,6 +100,11 @@
       cells.forEach(c => tr.appendChild(c));
       return tr;
     }
+    // Cloud and hosting networks are almost always crawlers, link scanners or VPNs.
+    // Cloudflare, Akamai and Fastly are left out on purpose: iCloud Private Relay
+    // sends real iPhone users through them.
+    const DATACENTER = /amazon|aws|google|microsoft|azure|oracle|ovh|hetzner|digitalocean|linode|akamai connected cloud|vultr|choopa|leaseweb|contabo|scaleway|alibaba|tencent|hosting|hosted|datacenter|data center|colocation|\bcolo\b|servers\b|m247|egihosting/i;
+    const isAutomated = v => !!v.is_bot || DATACENTER.test(v.org || '');
     const fmt = iso => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
     const place = v => [v.city, v.region, v.country].filter(Boolean).join(', ');
     const uniq = arr => [...new Set(arr.filter(Boolean))];
@@ -114,7 +119,7 @@
 
     function render() {
       const showBots = $('show-bots').checked;
-      const list = visits.filter(v => showBots || !v.is_bot);
+      const list = visits.filter(v => showBots || !isAutomated(v));
       const weekAgo = Date.now() - 7 * 864e5;
 
       // summary cards
@@ -154,7 +159,7 @@
         cell(place(v)),
         cell(v.org),
         cell(v.referrer),
-        cell([v.device, v.os, v.browser].filter(Boolean).join(' · ')),
+        cell([isAutomated(v) ? 'bot/VPN' : '', v.device, v.os, v.browser].filter(Boolean).join(' · ')),
         cell(v.page),
       ])));
     }
