@@ -103,7 +103,7 @@
     // Cloud and hosting networks are almost always crawlers, link scanners or VPNs.
     // Cloudflare, Akamai and Fastly are left out on purpose: iCloud Private Relay
     // sends real iPhone users through them.
-    const DATACENTER = /amazon|aws|google|microsoft|azure|oracle|ovh|hetzner|digitalocean|linode|akamai connected cloud|vultr|choopa|leaseweb|contabo|scaleway|alibaba|tencent|hosting|hosted|datacenter|data center|colocation|\bcolo\b|servers\b|m247|egihosting/i;
+    const DATACENTER = /amazon|aws|google|microsoft|azure|oracle|ovh|hetzner|digitalocean|linode|akamai connected cloud|vultr|choopa|leaseweb|contabo|scaleway|alibaba|tencent|hosting|hosted|\bhost|datacenter|data center|colocation|\bcolo\b|servers\b|m247|egihosting/i;
     const isAutomated = v => !!v.is_bot || DATACENTER.test(v.org || '');
     const fmt = iso => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
     const place = v => [v.city, v.region, v.country].filter(Boolean).join(', ');

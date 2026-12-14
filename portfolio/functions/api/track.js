@@ -26,7 +26,7 @@ function parseUserAgent(ua) {
 
 // Cloud and hosting networks (crawlers, link scanners, VPNs). Cloudflare, Akamai and
 // Fastly are not listed: iCloud Private Relay uses them for real iPhone users.
-const DATACENTER = /amazon|aws|google|microsoft|azure|oracle|ovh|hetzner|digitalocean|linode|akamai connected cloud|vultr|choopa|leaseweb|contabo|scaleway|alibaba|tencent|hosting|hosted|datacenter|data center|colocation|\bcolo\b|servers\b|m247|egihosting/i;
+const DATACENTER = /amazon|aws|google|microsoft|azure|oracle|ovh|hetzner|digitalocean|linode|akamai connected cloud|vultr|choopa|leaseweb|contabo|scaleway|alibaba|tencent|hosting|hosted|\bhost|datacenter|data center|colocation|\bcolo\b|servers\b|m247|egihosting/i;
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return new Response(null, { status: 204 });
